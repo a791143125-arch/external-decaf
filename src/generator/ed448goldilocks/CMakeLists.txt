@@ -21,8 +21,8 @@ add_custom_command(
     COMMENT "Generating code for p448/f_generic.c"
 )
 
-add_custom_target(generatorP448 DEPENDS
-	generatorCommonCode
+add_custom_target(decaf-generator-p448 DEPENDS
+	decaf-generator-common-code
 	${GSOURCE_PATH}/c/p448/f_field.h
 	${GSOURCE_PATH}/c/p448/f_generic.c
 	)
@@ -82,13 +82,13 @@ add_custom_command(
     COMMENT "Generating code for include/decaf/ed448.hxx"
 )
 
-add_custom_target(genEd448nTab DEPENDS
+add_custom_target(decaf-gen-ed448-ntab DEPENDS
 			${GSOURCE_PATH}/c/ed448goldilocks/scalar.c
 			${GSOURCE_PATH}/c/ed448goldilocks/decaf.c
 			)
-add_custom_target(generatorEd448goldilocks DEPENDS
-			generatorP448
-			genEd448nTab
+add_custom_target(decaf-generator-ed448goldilocks DEPENDS
+			decaf-generator-p448
+			decaf-gen-ed448-ntab
        			${GSOURCE_PATH}/c/ed448goldilocks/elligator.c
        			${GSOURCE_PATH}/c/ed448goldilocks/eddsa.c
 			${GSOURCE_PATH}/include/decaf/point_448.hxx
@@ -100,15 +100,15 @@ include_directories(
 	${PROJECT_SOURCE_DIR}/src/p448/${TARGET_ARCH_DIR_P448}
 )
 
-add_executable(decaf_gen_tables_ed448goldilocks EXCLUDE_FROM_ALL ${GSOURCE_PATH}/c/ed448goldilocks/decaf_gen_tables.c
+add_executable(decaf-gen-tables-ed448goldilocks EXCLUDE_FROM_ALL ${GSOURCE_PATH}/c/ed448goldilocks/decaf_gen_tables.c
        			${GSOURCE_PATH}/c/ed448goldilocks/decaf.c
 			${GSOURCE_PATH}/c/ed448goldilocks/scalar.c
 			${PROJECT_SOURCE_DIR}/src/utils.c
-			$<TARGET_OBJECTS:p448>)
-add_dependencies(decaf_gen_tables_ed448goldilocks genEd448nTab)
+			$<TARGET_OBJECTS:decaf-p448>)
+add_dependencies(decaf-gen-tables-ed448goldilocks decaf-gen-ed448-ntab)
 
-add_custom_target(decaf_tables_ed448goldilocks
-	COMMAND decaf_gen_tables_ed448goldilocks > ${PROJECT_SOURCE_DIR}/src/ed448goldilocks/decaf_tables.c
-	DEPENDS decaf_gen_tables_ed448goldilocks
+add_custom_target(decaf-tables-ed448goldilocks
+	COMMAND decaf-gen-tables-ed448goldilocks > ${PROJECT_SOURCE_DIR}/src/ed448goldilocks/decaf_tables.c
+	DEPENDS decaf-gen-tables-ed448goldilocks
 	COMMENT "Generating code for ed448goldilocks/decaf_tables.c"
 )
