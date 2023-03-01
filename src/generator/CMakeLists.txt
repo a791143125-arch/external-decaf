@@ -99,7 +99,7 @@ add_custom_command(
 )
 
 
-#these files shall be part of generatorCurve25519 and generatorEd448goldilocks targets but they are both included through decaf.h in a source file
+#these files shall be part of decaf-generator-curve25519 and decaf-generator-ed448goldilocks targets but they are both included through decaf.h in a source file
 add_custom_command(
     COMMAND ${PYTHON_EXECUTABLE} ${PROJECT_SOURCE_DIR}/src/generator/template.py --per=curve --item=curve25519 --guard=decaf/point_255.h -o ${GSOURCE_PATH}/include/decaf/point_255.h ${PROJECT_SOURCE_DIR}/src/per_curve/point.tmpl.h
     DEPENDS ${PROJECT_SOURCE_DIR}/src/generator/template.py ${PROJECT_SOURCE_DIR}/src/per_curve/point.tmpl.h
@@ -130,7 +130,7 @@ add_custom_command(
 
 
 
-add_custom_target(generatorCommonCode DEPENDS
+add_custom_target(decaf-generator-common-code DEPENDS
 	${GSOURCE_PATH}/include/decaf.h
 	${GSOURCE_PATH}/include/decaf/eddsa.hxx
 	${GSOURCE_PATH}/include/decaf.hxx
@@ -153,13 +153,13 @@ add_custom_target(generatorCommonCode DEPENDS
 add_subdirectory(curve25519)
 add_subdirectory(ed448goldilocks)
 
-add_custom_target(decaf_tables DEPENDS
-	decaf_tables_curve25519
-	decaf_tables_ed448goldilocks
+add_custom_target(decaf-tables DEPENDS
+	decaf-tables-curve25519
+	decaf-tables-ed448goldilocks
 	)
 
-add_custom_target(generatedCode DEPENDS 
-	generatorCommonCode
-	generatorEd448goldilocks
-	generatorCurve25519
+add_custom_target(decaf-generated-code DEPENDS 
+	decaf-generator-common-code
+	decaf-generator-ed448goldilocks
+	decaf-generator-curve25519
 	)
