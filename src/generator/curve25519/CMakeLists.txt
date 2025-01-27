@@ -19,8 +19,8 @@ add_custom_command(
     COMMENT "Generating code for p25519/f_generic.c"
 )
 
-add_custom_target(generatorP25519 DEPENDS
-	generatorCommonCode
+add_custom_target(decaf-generator-p25519 DEPENDS
+	decaf-generator-common-code
 	${GSOURCE_PATH}/c/p25519/f_field.h
 	${GSOURCE_PATH}/c/p25519/f_generic.c
 	)
@@ -75,13 +75,13 @@ add_custom_command(
     COMMENT "Generating code for include/decaf/ed255.hxx"
 )
 
-add_custom_target(genC25519nTab DEPENDS
+add_custom_target(decaf-gen-c25519-ntab DEPENDS
 			${GSOURCE_PATH}/c/curve25519/decaf.c
 			${GSOURCE_PATH}/c/curve25519/scalar.c
 			)
-add_custom_target(generatorCurve25519 DEPENDS
-			generatorP25519
-			genC25519nTab
+add_custom_target(decaf-generator-curve25519 DEPENDS
+			decaf-generator-p25519
+			decaf-gen-c25519-ntab
        			${GSOURCE_PATH}/c/curve25519/elligator.c
        			${GSOURCE_PATH}/c/curve25519/eddsa.c
 			${GSOURCE_PATH}/include/decaf/point_255.hxx
@@ -93,15 +93,15 @@ include_directories(
 	${PROJECT_SOURCE_DIR}/src/p25519/${TARGET_ARCH_DIR_P25519}
 )
 
-add_executable(decaf_gen_tables_curve25519 EXCLUDE_FROM_ALL ${GSOURCE_PATH}/c/curve25519/decaf_gen_tables.c
+add_executable(decaf-gen-tables-curve25519 EXCLUDE_FROM_ALL ${GSOURCE_PATH}/c/curve25519/decaf_gen_tables.c
 			${GSOURCE_PATH}/c/curve25519/decaf.c
 			${GSOURCE_PATH}/c/curve25519/scalar.c
 			${PROJECT_SOURCE_DIR}/src/utils.c
-			$<TARGET_OBJECTS:p25519>)
-add_dependencies(decaf_gen_tables_curve25519 genC25519nTab)
+			$<TARGET_OBJECTS:decaf-p25519>)
+add_dependencies(decaf-gen-tables-curve25519 decaf-gen-c25519-ntab)
 
-add_custom_target(decaf_tables_curve25519
-	COMMAND decaf_gen_tables_curve25519 > ${PROJECT_SOURCE_DIR}/src/curve25519/decaf_tables.c
-	DEPENDS decaf_gen_tables_curve25519
+add_custom_target(decaf-tables-curve25519
+	COMMAND decaf-gen-tables-curve25519 > ${PROJECT_SOURCE_DIR}/src/curve25519/decaf_tables.c
+	DEPENDS decaf-gen-tables-curve25519
 	COMMENT "Generating code for curve25519/decaf_tables.c"
 )
