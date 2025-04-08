@@ -10,7 +10,8 @@ project(DECAF VERSION 1.0 LANGUAGES C CXX)
 
 set(DECAF_SO_VERSION "0")
 
-find_package(PythonInterp 3 REQUIRED)
+find_package(Python3 REQUIRED)
+set(PYTHON_EXECUTABLE "${Python3_EXECUTABLE}")
 
 option(ENABLE_SHARED "Build shared library." ON)
 option(ENABLE_STATIC "Build static library." ON)
